@@ -8,6 +8,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | --- | --- | --- |
 | Avaruustaksi | `avaruustaksi/` | SpaceTaxiTycoon |
 | Lovekanoid | `lovekanoid/` | LovelyHenkka |
+| Loikkari | `loikkari/` | JetsonHopper |
 
 ## Rakenne
 
