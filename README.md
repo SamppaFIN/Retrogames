@@ -1,0 +1,24 @@
+# Retrogames
+
+Pelikatalogi: vanhat Replitillä tehdyt selainpelit uusina kännykkäversioina.
+
+Pelaa: https://samppafin.github.io/Retrogames/
+
+| Peli | Kansio | Alkuperäinen |
+| --- | --- | --- |
+| Avaruustaksi | `avaruustaksi/` | SpaceTaxiTycoon |
+
+## Rakenne
+
+- `index.html` on katalogi. Pelit luetellaan sen `GAMES`-taulukossa.
+- Jokainen peli on omassa kansiossaan: `index.html`, `kuva.jpg` (katalogin kuva), kuvakkeet ja `manifest.webmanifest`.
+- Pelit ovat yhden tiedoston HTML:ää, canvasia ja WebAudiota. Käännösvaihetta tai riippuvuuksia ei ole.
+- Ennätykset ja asetukset tallentuvat pelaajan selaimeen (`localStorage`).
+
+## Kehitys
+
+```sh
+python3 -m http.server 8000
+```
+
+Push `main`-haaraan julkaisee sivuston GitHub Pagesiin (`.github/workflows/pages.yml`).
