@@ -24,6 +24,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Ratapohatta | `ratapohatta/` | Railroad Tycoon (1990), pelin kulku ohjeiden mukaan, nimet ja ulkoasu omia |
 | Hiidenkirnu | `hiidenkirnu/` | Dungeon Master (1987), pelin kulku oppaiden mukaan, nimet, kerrokset ja ulkoasu omia |
 | Takapihan sota | `takapiha/` | Cannon Fodder (1993), pelin kulku ohjekirjan mukaan, nimet, kentät ja ulkoasu omia |
+| Hopeakuula | `hopeakuula/` | Pinball Dreams ja Pinball Fantasies (1992), pelin kulku ohjekirjojen mukaan, pöydät, nimet ja ulkoasu omia |
 
 ## Rakenne
 
