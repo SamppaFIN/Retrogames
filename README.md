@@ -14,6 +14,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Räsymatto | `rasymatto/` | WilliamTetris (idea) |
 | Jokkis | `jokkis/` | Uusi peli, romuralli ylhäältä kuvattuna |
 | Lumisota | `lumisota/` | Uusi peli, ylöspäin etenevä lumitaistelu |
+| Yökissa | `yokissa/` | Uusi peli, huoneiden tutkimista kelloa vastaan |
 
 ## Rakenne
 

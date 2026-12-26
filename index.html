@@ -47,6 +47,7 @@ const GAMES=[
   {dir:'rasymatto',name:'Räsymatto',pos:'58%',bg:'#2b4f9e',fg:'#fdf4df',text:'Tilkkuja putoaa kangaspuihin polkan tahdissa. Joka rivistä kutoutuu pala mattoa, jos koit eivät ehdi ensin.',best:['rasymatto-1',n=>n+' pistettä']},
   {dir:'jokkis',name:'Jokkis',pos:'50% 60%',bg:'#ffc83a',fg:'#2a2118',text:'Romuautot kiertävät kahdeksan rataa sorakuopasta järven jäälle. Naapurin auton saa ostaa, ja kaksi voi ajaa samalla puhelimella.',best:['jokkis-1',n=>n+' pistettä']},
   {dir:'lumisota',name:'Lumisota',pos:'50% 60%',bg:'#f2452e',fg:'#fffaf0',text:'Pipopää hakee kaverit takaisin naapurikylästä. Osuma tekee vastustajasta lumiukon, jonka taakse pääsee suojaan.',best:['lumisota-1',n=>n+' pistettä']},
+  {dir:'yokissa',name:'Yökissa',pos:'50% 40%',bg:'#2b2558',fg:'#ffd45e',text:'Kissa penkoo viisi taloa ennen aamukuutta. Imurin päällä voi matkustaa, ja jääkaapin koodi on piilossa huonekaluissa.',best:['yokissa-1',n=>n+' pistettä']},
 ];
 const best=([key,show])=>{try{const n=JSON.parse(localStorage.getItem(key))?.best;return n>0?'Ennätyksesi '+show(Math.round(n)):''}catch{return''}};
 document.getElementById('games').innerHTML=GAMES.map(g=>`<a href="${g.dir}/" style="--bg:${g.bg};--fg:${g.fg}"><img src="${g.dir}/kuva.jpg" style="object-position:50% ${g.pos||'40%'}" alt="Kuva pelistä ${g.name}"><div class="t"><h2>${g.name}</h2><p>${g.text}</p><div class="go"><b>Pelaa</b><span>${best(g.best)}</span></div></div></a>`).join('');
