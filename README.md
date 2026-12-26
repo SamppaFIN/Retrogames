@@ -7,6 +7,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Peli | Kansio | Alkuperäinen |
 | --- | --- | --- |
 | Avaruustaksi | `avaruustaksi/` | SpaceTaxiTycoon |
+| Lovekanoid | `lovekanoid/` | LovelyHenkka |
 
 ## Rakenne
 

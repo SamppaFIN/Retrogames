@@ -39,6 +39,7 @@ a:hover b{text-decoration:underline;text-underline-offset:3px}
 // best: missä localStorage-avaimessa ennätys on ja missä muodossa se näytetään.
 const GAMES=[
   {dir:'avaruustaksi',name:'Avaruustaksi',bg:'#ffc21f',fg:'#2b1636',text:'Nouda asiakas, lennä oikealle laiturille ja laske taksi pehmeästi. Viisi vuoroa, tippiä ja viritettävä taksi.',best:['avaruustaksi-1',n=>n+' €']},
+  {dir:'lovekanoid',name:'Lovekanoid',bg:'#e8305f',fg:'#fff3d9',text:'Humalainen pallo, sydämiä ja yksi kesäyö. Kymmenen kenttää terassilta aamulaiturille, kaksi pomoa matkalla.',best:['lovekanoid-1',n=>n+' pistettä']},
 ];
 const best=([key,show])=>{try{const n=JSON.parse(localStorage.getItem(key))?.best;return n>0?'Ennätyksesi '+show(Math.round(n)):''}catch{return''}};
 document.getElementById('games').innerHTML=GAMES.map(g=>`<a href="${g.dir}/" style="--bg:${g.bg};--fg:${g.fg}"><img src="${g.dir}/kuva.jpg" alt="Kuva pelistä ${g.name}"><div class="t"><h2>${g.name}</h2><p>${g.text}</p><div class="go"><b>Pelaa</b><span>${best(g.best)}</span></div></div></a>`).join('');
