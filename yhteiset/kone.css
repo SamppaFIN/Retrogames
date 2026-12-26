@@ -10,7 +10,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 #hud{position:fixed;inset:0 0 auto;padding:10px 12px;pointer-events:none;display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:8px 10px;align-items:center;max-width:620px;margin:auto}
 #score{font-size:23px;line-height:1;background:var(--hud);color:var(--hudt);padding:11px 13px;border-radius:var(--r);min-width:72px;text-align:center}
 #job{background:var(--job);color:var(--jobt);border-radius:var(--r);padding:5px 13px;min-height:44px;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
-#job b{font:var(--fw,400) 17px/1.2 var(--f1)}#job span{font-size:13px;font-weight:700}
+#job b{font:var(--fw,400) 17px/1.2 var(--f1)}#job span{font-size:13px;font-weight:700}#job>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #job.hot{background:var(--acc);color:var(--acct)}
 #pause{width:44px;height:44px;border-radius:var(--r);background:var(--hud);pointer-events:auto;display:grid;place-items:center}
 #pause i{width:16px;height:18px;border:solid var(--hudt);border-width:0 5px}
@@ -18,7 +18,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 #row>span{background:var(--hud);border-radius:calc(var(--r)*.7);padding:3px 9px;white-space:nowrap}#row>span:empty{display:none}
 #bar{flex:1;height:14px;border-radius:7px;background:var(--hud);padding:3px}
 #bar i{display:block;height:100%;border-radius:4px;background:var(--bar);transform-origin:0 50%}
-@media(max-height:480px) and (orientation:landscape){#hud.side{right:auto;margin:0;width:min(270px,calc(50vw - var(--side,36vh)))}#hud.side #score{min-width:0}}
+@media(max-height:480px) and (orientation:landscape){#hud.side{right:auto;margin:0;width:min(270px,calc(50vw - var(--side,36vh)))}#hud.side #score{min-width:0;font-size:19px;padding:13px 9px}#hud.side{gap:8px 6px}#hud.side #job{padding:5px 8px}#hud.side #job b{font-size:14px}#hud.side #job span{font-size:12px}#hud.side #row{gap:5px;font-size:12px}#hud.side #row>span{padding:3px 6px}}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(20px,6vh,60px) 18px clamp(18px,4vh,40px);text-align:center;pointer-events:none}
 #title>*{pointer-events:auto}
 #title h1{margin:0;font-size:clamp(38px,min(var(--tw,16vw),15vh),104px);line-height:1;white-space:nowrap}
@@ -42,3 +42,4 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .up em{font:var(--fw,400) 17px/1 var(--f1);grid-column:2;grid-row:1/3;background:var(--ink);color:var(--cream);border-radius:10px;padding:11px 12px;min-width:78px;text-align:center}
 .up:disabled{cursor:default;opacity:.55}
 #panel .opts{margin-top:10px}
+@media(max-height:480px) and (orientation:landscape){#start{position:absolute;right:18px;bottom:14px;width:min(270px,36vw)}#start .big{font-size:20px;padding:15px}}
