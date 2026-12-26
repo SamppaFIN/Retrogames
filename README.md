@@ -1,6 +1,6 @@
 # Retrogames
 
-Pelikatalogi: vanhat Replitillä tehdyt selainpelit uusina kännykkäversioina.
+Pelikatalogi: vanhat Replitillä tehdyt selainpelit uusina kännykkäversioina ja niiden rinnalla kokonaan uusia retropelejä.
 
 Pelaa: https://samppafin.github.io/Retrogames/
 
@@ -9,6 +9,8 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Avaruustaksi | `avaruustaksi/` | SpaceTaxiTycoon |
 | Lovekanoid | `lovekanoid/` | LovelyHenkka |
 | Loikkari | `loikkari/` | JetsonHopper |
+| Löylynlyömä | `loylynlyoma/` | uusi peli |
+| Revontuli | `revontuli/` | uusi peli |
 
 ## Rakenne
 
