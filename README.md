@@ -28,6 +28,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Nelostie | `nelostie/` | Lotus Turbo Challenge 2 (1991), pelin kulku kuvausten mukaan, tie, autot, nimet ja ulkoasu omia |
 | Jään alla | `jaanalla/` | Out of This World / Another World (1991), kerrontatapa alkuperäisen mukaan, tarina, maailma, hahmot ja ulkoasu omia |
 | Paukkumaissi | `paukkumaissi/` | Dyna Blaster (Bomberman, 1990–91), pelin kulku alkuperäisen mukaan, hahmot, viholliset, nimet ja ulkoasu omia |
+| Laiturikarate | `laiturikarate/` | International Karate + (1987), pistelasku ja liikkeet alkuperäisen mukaan, ohjaus puhelimelle, hahmot, paikka ja ulkoasu omia |
 
 ## Rakenne
 
