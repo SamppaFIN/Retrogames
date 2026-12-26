@@ -18,6 +18,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Hyttyskesä | `hyttyskesa/` | Uusi peli, sokkelotaistelu parvea vastaan |
 | Kurkiaura | `kurkiaura/` | Uusi peli, nopea lento panssarilaivojen yllä |
 | Suopallo | `suopallo/` | Uusi peli, suojalkapallo ylhäältä kuvattuna |
+| Punainen nappi | `punainennappi/` | Nuclear War (Amiga, 1989), pelin kulku ohjekirjan mukaan, nimet ja ulkoasu omia |
 
 ## Rakenne
 
