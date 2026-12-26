@@ -11,6 +11,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Loikkari | `loikkari/` | JetsonHopper |
 | Löylynlyömä | `loylynlyoma/` | uusi peli |
 | Revontuli | `revontuli/` | uusi peli |
+| Räsymatto | `rasymatto/` | WilliamTetris (idea) |
 
 ## Rakenne
 
