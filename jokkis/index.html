@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Jokkis</title>
+<meta name="description" content="Jokkis, a Finnish-language top-down folk racing game for phones. Rusty home-built cars slide around eight tracks from a gravel pit to lake ice. Steer with two buttons, pull the handbrake to drift, buy a rival's car at a fixed price, or race a friend on the same phone. Bright hand-drawn single-screen tracks.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2a2118">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Figtree:wght@500;700&display=swap">
+<link rel="stylesheet" href="../yhteiset/kone.css">
+<style>#title h1{color:#fff2d0;-webkit-text-stroke:12px #2a2118;paint-order:stroke fill}#title p{color:#2a2118}#score{min-width:58px}</style>
+</head>
+<body>
+<script src="../yhteiset/kone.js"></script>
+<script>
+{
+const INK='#2a2118',CREAM='#fff2d0',RED='#e0452f',YEL='#ffc83a';
+/* ---------- radat: keskilinjan pisteet 400 x 560 alueella ----------
+   g pito, d hidastus radalla, b heinäpaalit, l lätäköt [x,y,säde] */
+const TR=[
+ {n:'Sorakuoppa',s:'Kaasu on aina pohjassa. Luisu kääntää auton jyrkkään mutkaan.',g:3.5,road:'#d8b483',edge:'#b98f5c',land:'#8a9a4f',land2:'#7c8c45',p:[[66,430],[60,250],[90,112],[200,66],[318,104],[338,222],[248,292],[262,384],[338,440],[300,508],[168,512]],b:[[200,200],[182,214],[150,380]],l:[]},
+ {n:'Perunapelto',s:'Pitkä luisu lataa potkun. Vapauta luisu, niin auto ampaisee.',g:3.1,road:'#9a7350',edge:'#7a573a',land:'#a7b255',land2:'#95a14a',p:[[58,470],[58,336],[146,268],[62,172],[112,66],[246,62],[262,176],[340,250],[340,414],[262,372],[206,446],[180,512],[98,518]],b:[[150,150],[166,160],[250,280]],l:[[70,400,17],[332,330,16]]},
+ {n:'Metsälenkki',s:'Puut eivät väistä.',g:3.4,road:'#c9a272',edge:'#a57e50',land:'#4f8a4c',land2:'#457c43',tree:1,p:[[70,96],[200,60],[326,84],[334,190],[226,204],[140,262],[226,318],[334,330],[338,476],[222,510],[176,424],[72,404],[56,250]],b:[],l:[[270,322,15]]},
+ {n:'Satama',s:'Asfaltti pitää, mutta kontit ovat kovia.',g:5.8,road:'#8b8f9b',edge:'#f3e9d2',land:'#5d6474',land2:'#525968',box:1,p:[[64,70],[200,58],[334,70],[340,190],[200,206],[182,330],[330,344],[340,488],[200,506],[64,490],[54,280]],b:[[260,268],[276,268]],l:[[120,500,14]]},
+ {n:'Jäärata',s:'Ajolinjat risteävät keskellä. Ole kohtelias tai nopea.',g:1.55,road:'#cfeaf6',edge:'#a3cfe6',land:'#f4fafe',land2:'#e4f0f8',snow:1,p:[[78,104],[200,58],[322,108],[312,214],[200,284],[88,354],[78,462],[200,510],[322,462],[312,354],[200,284],[88,214]],b:[[200,176],[200,392]],l:[]},
+ {n:'Savimonttu',s:'Savi ei anna anteeksi.',g:2.3,road:'#c67f4e',edge:'#9c5c33',land:'#8a6a48',land2:'#7b5d3e',p:[[56,300],[66,110],[180,56],[318,72],[340,196],[250,250],[186,164],[126,254],[190,350],[326,346],[338,480],[214,506],[180,436],[84,452]],b:[[250,150]],l:[[60,220,17],[270,350,17],[130,440,14]]},
+ {n:'Kirkonkylän raitti',s:'Mukulakivi tärisyttää, mummot heiluttavat.',g:4.8,road:'#b9a893',edge:'#8f7f6b',land:'#87a35a',land2:'#7a9550',house:1,p:[[58,480],[54,270],[66,76],[150,62],[162,200],[172,350],[234,352],[242,200],[252,62],[334,76],[346,270],[340,480],[270,512],[200,440],[130,512]],b:[],l:[[200,366,14]]},
+ {n:'Mestaruusilta',s:'Viimeinen kisa ajetaan valoissa.',g:3.2,road:'#b48a63',edge:'#8a6642',land:'#2f4a4a',land2:'#294141',night:1,p:[[56,486],[62,376],[160,350],[250,366],[262,292],[160,262],[60,236],[60,92],[150,58],[182,160],[270,170],[262,64],[340,84],[344,290],[338,470],[250,510],[130,520]],b:[[116,180],[320,300]],l:[[160,358,15]]}
+];
+const MOD=[
+ {n:'Kottero',a:92,t:124,g:1,c:'#d8452f',c2:'#3f7fb8'},{n:'Farmari',a:88,t:131,g:.96,c:'#3f8f5a',c2:'#e8dfc6'},{n:'Rukki',a:102,t:125,g:1.02,c:'#e8912c',c2:'#7a4a2a'},
+ {n:'Pulsu',a:97,t:132,g:1.1,c:'#4a6fd0',c2:'#d8452f'},{n:'Luoti',a:106,t:138,g:1,c:'#f2ead6',c2:'#2a2118'},{n:'Mörkö',a:110,t:140,g:1.08,c:'#5b3f73',c2:'#ffc83a'}];
+const NAMES=['Reiska','Pirkko','Taneli','Mervi','Unto'],PRICE=1000,COST=[300,600,1000],LAPS=4,HW=29,PRZ=[800,550,400,250,120,60],PTS=[10,8,6,4,2,1];
+const UP=[['e','Moottori','Kiihtyy ja kulkee kovempaa'],['r','Renkaat','Pitää mutkassa paremmin'],['v','Vakaaja','Luisusta saa isomman potkun']];
+/* ---------- radan geometria ---------- */
+for(const T of TR){const p=T.p,n=p.length,S=[];for(let i=0;i<n;i++){const[a,b,c,d]=[p[(i+n-1)%n],p[i],p[(i+1)%n],p[(i+2)%n]];for(let k=0;k<24;k++){const u=k/24,q=j=>.5*(2*b[j]+(c[j]-a[j])*u+(2*a[j]-5*b[j]+4*c[j]-d[j])*u*u+(3*b[j]-a[j]-3*c[j]+d[j])*u*u*u);S.push([q(0),q(1)])}}
+  let L=0;const D=[0];for(let i=1;i<=S.length;i++){L+=hyp(S[i%S.length][0]-S[i-1][0],S[i%S.length][1]-S[i-1][1]);D.push(L)}const N=Math.round(L/6),P=[];let j=0;for(let i=0;i<N;i++){const s=i/N*L;while(D[j+1]<s)j++;const u=(s-D[j])/(D[j+1]-D[j]),a=S[j],b=S[(j+1)%S.length];P.push([lerp(a[0],b[0],u),lerp(a[1],b[1],u)])}T.P=P;T.N=N;T.A=P.map((q,i)=>Math.atan2(P[(i+1)%N][1]-q[1],P[(i+1)%N][0]-q[0]))}
+let T,cars=[],me,st=0,cd=0,bg,sk,sg,endT=0,done=[],btn=[],hold=[{},{}],eng,two=false,laps=LAPS,crowd=0;
+const K=peli({dir:'jokkis',name:'Jokkis',tag:'Romuauto, hiekkakuoppa ja kaasu pohjassa. Voita kisoja ja osta naapurin auto alta pois.',go:'Aja kausi',what:'pistettä',opt:{},side:true,
+ css:{ink:INK,cream:CREAM,acc:RED,acct:CREAM,hud:INK,hudt:CREAM,job:YEL,jobt:INK,bar:YEL,pan:'#f3d9a4',pant:INK,r:'8px',f1:'"Black Ops One",Figtree,sans-serif',tw:'21vw',side:'38vh'},
+ fresh:()=>({cash:200,car:{m:0,e:0,r:0,v:0}}),keep:r=>({cash:r.cash,car:r.car}),place:l=>TR[l%8].n,
+ opts:()=>K.mode==='title'?'<button data-o="two">Kaksinpeli samalla puhelimella</button>':'',opt_:k=>{if(k==='two'){K.run={...K.newRun(),two:1,w:[0,0]};setTimeout(K.play)}},
+ help:'<ul class="help"><li>Nuolet kääntävät, kaasu on aina pohjassa.</li><li>Pidä Luisu pohjassa mutkassa. Pitkä luisu antaa potkun, kun päästät irti.</li><li>Neljän parhaan joukossa pääsee jatkoon.</li><li>Kisan jälkeen minkä tahansa edellä ajaneen auton saa ostaa tuhannella eurolla.</li></ul>',
+ fit(W,H,w){two=!!K.run?.two&&K.mode==='play';const tt=K.mode==='title';if(tt)return{k:Math.min(W/400,H/620)};if(w){const k=(H-6)/560;return{k,ox:(W/k-400)/2,oy:3/k}}const hd=two?112:92,ct=two?112:104,k=Math.min(W/400,(H-hd-ct)/560);return{k,ox:(W/k-400)/2,oy:two?(H/k-560)/2:hd/k+Math.max(0,(H-hd-ct-560*k)/k*.15)}},
+ music(i,t,out){if(K.mode==='play')return .3;const b=[0,0,3,5,0,0,7,5][i>>2&7],q=i%4;if(!(q&1))K.tone(hz(b-29+(q?7:0)),.17,'sawtooth',.05,0,t,out);if(q===2)K.noise(.06,.05,3200,0,.8,t,out);if(q===0)K.tone(110,.1,'sine',.25,45,t,out);const m=[12,,15,12,17,,15,12,,12,15,17,19,17,15,][i%16];if(m!==undefined&&(i>>5)&1)K.tone(hz(m-12),.13,'square',.028,0,t,out);return .15},
+ sound(A){const o=A.createOscillator(),f=A.createBiquadFilter(),g=A.createGain(),o2=A.createOscillator();o.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=420;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g).connect(A.destination);o.start();o2.start();eng={o,o2,f,g}},
+ setup,sim,draw,poster,paint,hud,
+ after(){const A=K.audioCtx();if(!eng||!A)return;const v=me?hyp(me.vx,me.vy):0,on=K.S.opt.snd&&K.mode==='play';eng.g.gain.setTargetAtTime(on?.035+v*.00018:0,A.currentTime,.05);const f=46+v*.62+(me?.bo>0?22:0);eng.o.frequency.setTargetAtTime(f,A.currentTime,.05);eng.o2.frequency.setTargetAtTime(f*.503,A.currentTime,.05);eng.f.frequency.setTargetAtTime(320+v*5,A.currentTime,.05)},
+ show(m){if(eng&&m!=='play')eng.g.gain.setTargetAtTime(0,K.audioCtx().currentTime,.03);hold=[{},{}];ptr.clear()},
+ down(e){e.preventDefault?.();const b=near(e);if(b){ptr.set(e.pointerId,b);set()}return true},moveEv(e){if(ptr.has(e.pointerId)){const b=near(e,ptr.get(e.pointerId).p);if(b){ptr.set(e.pointerId,b);set()}}return true},upEv(e){ptr.delete(e.pointerId);set()}
+});
+/* ---------- ohjausnapit, kaksinpelissä toinen setti ylösalaisin yläreunassa ---------- */
+const ptr=new Map();
+const near=(e,p)=>btn.filter(b=>p===undefined||b.p===p).reduce((a,b)=>!a||hyp(b.x-e.clientX,b.y-e.clientY)<hyp(a.x-e.clientX,a.y-e.clientY)?b:a,null);
+const set=()=>{hold=[{},{}];for(const b of ptr.values())hold[b.p][b.id]=1};
+function buttons(){
+  const W=K.W,H=K.H,w=K.wide;btn=[];const row=(p,y,f)=>{const r=Math.min(42,W*.105);for(const[id,x]of[['l',r+14],['r',r*3+26],['b',W-r*1.15-14]])btn.push({p,id,x:f?W-x:x,y,r:id==='b'?r*1.15:r,f})};
+  if(w){const r=40,s=(W-400*K.k)/2;const col=(p,x0,d)=>{btn.push({p,id:'l',x:x0-24-r*.9,y:H-60,r,f:0},{p,id:'r',x:x0+24+r*.9,y:H-60,r,f:0},{p,id:'b',x:x0,y:H-150,r:r*1.05,f:0})};if(two){col(0,s/2,1);col(1,W-s/2,-1)}else{btn.push({p:0,id:'l',x:62,y:H-62,r,f:0},{p:0,id:'r',x:158,y:H-62,r,f:0},{p:0,id:'b',x:W-70,y:H-66,r:r*1.15,f:0})}}
+  else{row(0,H-Math.max(54,(H-(K.oy+560)*K.k)/2),0);if(two)row(1,Math.max(54,K.oy*K.k/2),1)}}
+const inp=p=>{const h=hold[p],k=K.keys;return p?{x:(h.r||k.d?1:0)-(h.l||k.a?1:0),b:!!(h.b||k.w)}:{x:(h.r||k.ArrowRight||(!two&&k.d)?1:0)-(h.l||k.ArrowLeft||(!two&&k.a)?1:0),b:!!(h.b||k[' ']||k.ArrowDown)}};
+/* ---------- kisa ---------- */
+function car(i,m,name,h){const g=i,s=mod(-6-Math.floor(g/2)*6-(g%2)*3,T.N),p=T.P[s],a=T.A[s],o=(g%2?1:-1)*12;return{m,n:name,hu:h,x:p[0]-Math.sin(a)*o,y:p[1]+Math.cos(a)*o,a,vx:0,vy:0,w:0,i:s,lap:s>T.N/2?-1:0,dr:0,bo:0,off:0,pos:g+1,fin:0,o:R(-12,12),ot:0,sk:R(.0,1),hit:0,stk:0,up:{e:0,r:0,v:0}}}
+function setup(){
+  const l=K.run.lv%8,lap=Math.floor(K.run.lv/8);T=TR[l];laps=two?5:LAPS;cars=[];endT=0;done=[];cd=3.6;st=0;
+  if(two){cars.push(car(0,0,'Punainen',1),car(1,3,'Sininen',2),car(2,2,'Reiska',0),car(3,1,'Pirkko',0))}
+  else{const ms=[1,2,3,4,5];NAMES.forEach((n,i)=>{const c=car(i,l<2?[1,2,0,3,1][i]:l<5?[1,2,3,4,2][i]:[2,3,4,5,5][i],n,0);c.lv=.805+l*.02+lap*.03+[.0,.015,.028,.04,.05][i];cars.push(c)});const c=car(5,K.run.car.m,'Sinä',1);c.up=K.run.car;cars.push(c)}
+  me=cars.find(c=>c.hu===1);for(const c of cars)if(two&&!c.hu)c.lv=.9;skids();paint();buttons()}
+function skids(){[sk,sg]=canvas(400*K.k*K.dpr,560*K.k*K.dpr);sg.scale(K.k*K.dpr,K.k*K.dpr)}
+/* lähin kohta radalla, haetaan vain edellisen kohdan läheltä, jotta risteys ei sekoita kierroksia */
+function track(c){let b=1e9,bi=c.i;for(let d=-8;d<=14;d++){const i=mod(c.i+d,T.N),q=T.P[i],h=hyp(q[0]-c.x,q[1]-c.y);if(h<b){b=h;bi=i}}const d=bi-c.i;if(d<-T.N/2)c.lap++;else if(d>T.N/2)c.lap--;c.i=bi;c.off=b;return b}
+const surf=c=>{for(const[x,y,r]of T.l)if(hyp(c.x-x,c.y-y)<r)return .3;return 1};
+function drive(c,I,dt){
+  const m=MOD[c.m],e=c.up.e,off=c.off>HW,wet=surf(c),lv=c.lv||1;let top=(m.t+e*5)*lv,ac=(m.a+e*8)*(c.lv?.94:1),grip=T.g*m.g*(1+c.up.r*.12)*wet;if(off){top*=.62;grip*=.8}if(c.bo>0){c.bo-=dt;top*=1.32;ac*=2.2}
+  const fx=Math.cos(c.a),fy=Math.sin(c.a);let vf=c.vx*fx+c.vy*fy,vl=-c.vx*fy+c.vy*fx;const sp=hyp(c.vx,c.vy);c.w=lerp(c.w,I.x,1-Math.exp(-14*dt));
+  c.a=c.a+c.w*(I.b?3.9:2.9)*cl(sp/52,0,1)*(1-cl((sp-90)/260,0,.25))*dt;if(I.b){grip*=.34;ac*=.42}
+  vf+=ac*(1-vf/top)*dt;if(off)vf*=Math.exp(-1.1*dt);vl*=Math.exp(-grip*dt);const nx=Math.cos(c.a),ny=Math.sin(c.a);/* pito kääntää liikettä keulan suuntaan */c.vx=fx*vf-fy*vl;c.vy=fy*vf+fx*vl;const k=1-Math.exp(-grip*.9*dt),s2=hyp(c.vx,c.vy);c.vx=lerp(c.vx,nx*s2*Math.sign(vf||1),k*.55);c.vy=lerp(c.vy,ny*s2*Math.sign(vf||1),k*.55);
+  const sl=Math.abs(vl);if(sl>26&&!off&&sp>50){c.dr=Math.min(1.6,c.dr+dt*(I.b?1:.55));skid(c,sl)}else if(c.dr>0){if(c.dr>.55&&!I.b){c.bo=.35+c.dr*(.4+c.up.v*.13);if(c.hu){K.pop('Potku!',c.x,c.y-16,YEL,15);K.tone(200,.25,'sawtooth',.06,520);K.buzz(12)}}c.dr=I.b?c.dr:0}
+  c.x+=c.vx*dt;c.y+=c.vy*dt;if(sp>40&&R()<(off?.35:.12)&&!T.snow||R()<.02)K.parts.push({x:c.x-fx*11+R(-4,4),y:c.y-fy*11+R(-4,4),vx:-c.vx*.1+R(-9,9),vy:-c.vy*.1+R(-9,9),l:R(.3,.7),m:.7,c:T.snow?'#ffffffcc':off?T.land2:T.edge+'aa',g:0,r:R(2,5)});
+  /* reunat, paalit ja puut */
+  if(c.x<12||c.x>388){c.vx*=-.5;c.x=cl(c.x,12,388)}if(c.y<12||c.y>548){c.vy*=-.5;c.y=cl(c.y,12,548)}
+  for(const[x,y,r]of T.ob){const dx=c.x-x,dy=c.y-y,d=hyp(dx,dy),q=r+9;if(d<q&&d>0){const u=dx/d,v=dy/d;c.x=x+u*q;c.y=y+v*q;const n=c.vx*u+c.vy*v;if(n<0){c.vx-=1.5*n*u;c.vy-=1.5*n*v;if(n<-45)bang(c,-n)}}}}
+function bang(c,n){K.puff(c.x,c.y,5,[YEL,'#fff',T.edge],70);if(c.hu){K.noise(.16,Math.min(.25,n*.0022),700,200);K.shake=Math.max(K.shake,Math.min(5,n*.04));K.buzz(18)}}
+function skid(c,sl){sg.globalAlpha=T.snow?.3:Math.min(.34,sl*.0042);sg.strokeStyle=T.snow?'#7fb4d6':'#2a1c10';sg.lineWidth=2.3;const fx=Math.cos(c.a),fy=Math.sin(c.a);for(const s of[-5,5]){const x=c.x-fx*8-fy*s,y=c.y-fy*8+fx*s,k='q'+s;if(c[k]&&K.t-c.qt<.05){sg.beginPath();sg.moveTo(c[k][0],c[k][1]);sg.lineTo(x,y);sg.stroke()}c[k]=[x,y]}c.qt=K.t}
+function ai(c,dt){
+  const v=hyp(c.vx,c.vy),look=Math.round((26+v*.34)/6),j=mod(c.i+look,T.N),q=T.P[j],a=T.A[j];c.ot-=dt;if(c.ot<=0){c.ot=R(1,2.6);c.o=R(-15,15)}const x=q[0]-Math.sin(a)*c.o,y=q[1]+Math.cos(a)*c.o;let d=angd(Math.atan2(y-c.y,x-c.x)-c.a);
+  if(v<14&&cd<=0){c.stk+=dt;if(c.stk>1.3){const p=T.P[c.i];c.x=lerp(c.x,p[0],.5);c.y=lerp(c.y,p[1],.5);c.a=T.A[c.i];c.vx=Math.cos(c.a)*30;c.vy=Math.sin(c.a)*30;c.stk=0}}else c.stk=0;
+  const bend=Math.abs(angd(T.A[mod(c.i+look+8,T.N)]-c.a));return{x:cl(d*3.2,-1,1),b:bend>1.05&&v>96&&Math.abs(d)>.42}}
+function sim(dt){
+  if(cd>0){const a=Math.ceil(cd);cd-=dt;const b=Math.ceil(cd);if(b!==a){if(b>0&&b<4)K.tone(330,.14,'square',.09);else if(b===0){K.tone(660,.4,'square',.1);K.pop('Aja!',200,280,YEL,44)}}if(cd>0)return}
+  st+=dt;for(const c of cars){const I=c.fin&&c.hu?ai(c,dt):c.hu?inp(c.hu-1):ai(c,dt);drive(c,I,dt);const was=c.lap;track(c);if(c.lap>was&&c.lap>0&&!c.fin){if(c.lap>=laps){c.fin=st;done.push(c);if(c.hu){K.seq(done.length===1?[0,4,7,12,16,19]:[0,4,7],100);K.pop(done.length+'. sija!',cl(c.x,80,320),c.y-24,YEL,30);K.buzz([40,30,80])}}else if(c.hu){K.tone(780,.1,'triangle',.13,1040);if(c.lap===laps-1)K.pop('Viimeinen kierros!',200,280,CREAM,26)}}
+    if(c.hu&&!c.fin){/* hukassa: siirretään takaisin radalle */if(hyp(c.vx,c.vy)<10||c.off>120){c.stk+=dt;if(c.stk>2){const p=T.P[c.i];c.x=p[0];c.y=p[1];c.a=T.A[c.i];c.vx=c.vy=0;c.stk=0}}else c.stk=0}}
+  /* kolarit */
+  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){const a=cars[i],b=cars[j],dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy);if(d<17&&d>0){const u=dx/d,v=dy/d,p=(17-d)/2;a.x-=u*p;a.y-=v*p;b.x+=u*p;b.y+=v*p;const n=(b.vx-a.vx)*u+(b.vy-a.vy)*v;if(n<0){a.vx+=n*u*.85;a.vy+=n*v*.85;b.vx-=n*u*.85;b.vy-=n*v*.85;if(n<-34)bang(a.hu?a:b,-n)}}}
+  const o=cars.slice().sort((a,b)=>(a.fin||1e9)-(b.fin||1e9)||(b.lap*T.N+b.i)-(a.lap*T.N+a.i));o.forEach((c,i)=>c.pos=i+1);
+  if(!endT&&cars.filter(c=>c.hu).every(c=>c.fin))endT=2.4;if(two&&!endT&&done.some(c=>c.hu)&&st>done.find(c=>c.hu).fin+14)endT=.4;if(endT>0){endT-=dt;if(endT<=0)result(o)}}
+/* ---------- tulokset, talli ja autokauppa ---------- */
+const tab=o=>'<ul class="help" style="gap:3px">'+o.map((c,i)=>`<li style="${c.hu?'background:'+(c.hu===2?'#4a6fd055':'#e0452f33')+';':''}border-radius:6px;padding:3px 8px"><b style="min-width:1.6em">${i+1}.</b>${c.n}, ${MOD[c.m].n}</li>`).join('')+'</ul>';
+function result(o){
+  const p=o.indexOf(me);
+  if(two){const w=o.find(c=>c.hu),r=K.run;r.w[w.hu-1]++;r.lv++;K.show('done');K.panel(`<h2>${w.n} voitti!</h2>${tab(o)}${K.stats([[r.w[0],'Punaisen voitot'],[r.w[1],'Sinisen voitot']])}<button class="big" id="nx">Seuraava: ${TR[r.lv%8].n}</button><div class="opts"><button id="hm">Alkuun</button></div>`,{nx:K.play,hm:()=>{K.run=K.newRun();K.title()}});return}
+  const r=K.run;r.cash+=PRZ[p];r.score+=PTS[p];if(p>3){r.lives--;if(r.lives<=0)return K.over('Lisenssi meni',[[p+1+'.','viimeinen sija']],r.lv);K.S.run=structuredClone(r);K.save();garage(o,p,false);return}
+  r.lv++;if(r.score>K.S.best)K.S.best=r.score;K.S.run=structuredClone(r);K.save();garage(o,p,true)}
+function garage(o,p,ok){
+  K.show('done');const r=K.run,ah=o.slice(0,p).filter((c,i,a)=>c.m!==r.car.m&&a.findIndex(q=>q.m===c.m)===i).slice(0,2),end=ok&&r.lv%8===0;
+  const h=()=>`<h2>${end?'Kausi ajettu!':p+1+'. sija'}</h2>${end?`<p>Pisteitä kertyi ${r.score}. Seuraavalla kaudella muut ovat treenanneet.</p>`:ok?'':'<p>Neljän joukkoon pitää päästä, joten kisa ajetaan uudelleen. Lisenssistä lähti yksi merkintä.</p>'}${tab(o)}${K.stats([[r.cash+' €','kassassa'],[r.score,'pistettä'],[MOD[r.car.m].n,'autosi']])}`+
+    UP.map(([k,a,b])=>{const v=r.car[k],c=COST[v];return`<button class="up" data-u="${k}" ${c===undefined||r.cash<c?'disabled':''}><b>${a}${v?', taso '+v:''}</b><small>${b}</small><em>${c===undefined?'Täysi':c+' €'}</em></button>`}).join('')+
+    ah.map(c=>`<button class="up" data-c="${c.m}" ${r.cash<PRICE||c.m===r.car.m?'disabled':''}><b>Osta ${MOD[c.m].n}</b><small>${c.n} ei saa kieltäytyä. Vanhat viritykset jäävät vanhaan autoon.</small><em>${PRICE} €</em></button>`).join('')+`<button class="big" id="nx" style="margin-top:14px">${ok?'Seuraava: ':'Uudestaan: '}${TR[r.lv%8].n}</button>`;
+  const go=()=>{const y=K.$('panel').scrollTop;K.panel(h(),{nx:K.play});K.$('panel').scrollTop=y;K.$('panel').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const k=b.dataset.u;r.cash-=COST[r.car[k]];r.car[k]++;K.seq([4,7,12]);K.S.run=structuredClone(r);K.save();go()});K.$('panel').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{r.cash-=PRICE;r.car={m:+b.dataset.c,e:0,r:0,v:0};K.seq([0,4,7,12]);K.S.run=structuredClone(r);K.save();go()})};go()}
+function hud(){if(two){K.$('hud').hidden=true;return}if(!me)return;K.setHud({score:me.pos+'.',a:T.n,b:me.fin?'Maalissa':'Kierros '+cl(me.lap+1,1,laps)+' / '+laps,l:K.run.cash+' €',r:K.run.lives===1?'Viimeinen merkintä':'Lisenssi '+K.run.lives,bar:cl((Math.max(0,me.lap)*T.N+(me.lap<0?0:me.i))/(laps*T.N),0,1)})}
+/* ---------- maisema kerran ---------- */
+function paint(){
+  if(!T||!K.W||K.mode==='title')return;const[c,g]=canvas(K.W*K.dpr,K.H*K.dpr),q=K.k*K.dpr,r=rng(TR.indexOf(T)*13+5);bg=c;g.scale(q,q);g.fillStyle=INK;g.fillRect(0,0,K.vw,K.vh);g.translate(K.ox,K.oy);g.save();rr(g,0,0,400,560,10);g.clip();g.fillStyle=T.land;g.fillRect(0,0,400,560);
+  const dist=(x,y)=>Math.min(...T.P.map(p=>hyp(p[0]-x,p[1]-y)));g.fillStyle=T.land2;for(let i=0;i<150;i++){const x=r()*400,y=r()*560;g.beginPath();g.ellipse(x,y,6+r()*16,3+r()*7,0,0,TAU);g.fill()}if(T.n==='Perunapelto'){g.strokeStyle='#7f8c3e';g.lineWidth=3;for(let y=-200;y<600;y+=15){g.beginPath();g.moveTo(0,y);g.lineTo(400,y+110);g.stroke()}}
+  const way=(w,s)=>{g.strokeStyle=s;g.lineWidth=w;g.lineJoin=g.lineCap='round';g.beginPath();T.P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke()};g.globalAlpha=.28;g.save();g.translate(3,5);way(HW*2+10,INK);g.restore();g.globalAlpha=1;way(HW*2+9,T.edge);way(HW*2,T.road);
+  for(let i=0;i<T.N*3;i++){const p=T.P[r()*T.N|0],a=r()*TAU,d=r()*HW*.86,x=p[0]+Math.cos(a)*d,y=p[1]+Math.sin(a)*d;g.globalAlpha=.35;if(T.house){g.strokeStyle=T.edge;g.lineWidth=1;rr(g,x,y,7,5,2);g.stroke()}else disc(g,r()<.5?T.edge:'#ffffff',x,y,.6+r()*1.6,.5+r())}g.globalAlpha=.16;for(const o of[-11,9]){g.strokeStyle=INK;g.lineWidth=7;g.beginPath();T.P.forEach((p,i)=>{const a=T.A[i];g.lineTo(p[0]-Math.sin(a)*o,p[1]+Math.cos(a)*o)});g.closePath();g.stroke()}g.globalAlpha=1;
+  for(const[x,y,q]of T.l){disc(g,T.edge,x,y,q+2,q*.8+2);disc(g,'#7fa9bd',x,y,q,q*.8);disc(g,'#b9d6df',x-q*.25,y-q*.2,q*.45,q*.22)}
+  {const p=T.P[0],a=T.A[0];g.save();g.translate(p[0],p[1]);g.rotate(a);for(let i=0;i<2;i++)for(let j=0;j<10;j++){g.fillStyle=(i+j)%2?INK:'#fff';g.fillRect(-6+i*6,-HW+j*5.8,6,5.8)}g.restore()}
+  T.ob=T.b.map(([x,y])=>[x,y,10]);for(const[x,y]of T.b){g.globalAlpha=.3;disc(g,INK,x+3,y+4,11);g.globalAlpha=1;disc(g,INK,x,y,11.5);disc(g,'#e8c25a',x,y,9.6);g.strokeStyle='#b98f2e';g.lineWidth=1.4;for(const k of[2.4,5,7.4]){g.beginPath();g.arc(x,y,k,.4,5.4);g.stroke()}}
+  const tree=(x,y,s,c1,c2)=>{g.globalAlpha=.28;disc(g,INK,x+4*s,y+6*s,12*s);g.globalAlpha=1;for(let k=0;k<3;k++){g.fillStyle=k%2?c2:c1;g.beginPath();for(let i=0;i<16;i++){const a=i/16*TAU+k*.2,d=(13-k*4)*s*(i%2?.68:1);g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}g.fill()}};
+  let n=0;for(let i=0;i<900&&n<(T.tree?44:T.box?12:T.house?11:22);i++){const x=14+r()*372,y=14+r()*532,d=dist(x,y);if(d<HW+(T.box||T.house?26:15)||T.ob.some(o=>hyp(o[0]-x,o[1]-y)<(T.box||T.house?46:22)))continue;n++;
+    if(T.box){const w=r()<.5;g.save();g.translate(x,y);if(w)g.rotate(Math.PI/2);const c=['#c8443a','#2f79a8','#d99a2c','#4f8f5a'][r()*4|0];g.globalAlpha=.3;box(g,INK,-17,-7,40,20);g.globalAlpha=1;box(g,INK,-21,-10,42,20,2);box(g,c,-19.5,-8.5,39,17,1);g.fillStyle='#00000030';for(let k=-17;k<18;k+=5)g.fillRect(k,-8.5,2,17);g.restore();T.ob.push([x,y,15])}
+    else if(T.house){const c=['#c8443a','#e8dfc6','#d9a441','#7fa06a'][r()*4|0];g.globalAlpha=.3;box(g,INK,x-10,y-8,30,26);g.globalAlpha=1;box(g,INK,x-16,y-13,32,26,2);box(g,c,x-14.5,y-11.5,29,11.5);g.fillStyle='#00000025';g.fillRect(x-14.5,y,29,11.5);box(g,c,x-14.5,y,29,11.5);g.fillStyle='#00000038';g.fillRect(x-14.5,y,29,11.5);box(g,INK,x+5,y-8,5,5);T.ob.push([x,y,15])}
+    else{const s=.75+r()*.6;T.snow?tree(x,y,s,'#8fb8a8','#f4fafe'):tree(x,y,s,T.night?'#1f3a38':'#3b7a45',T.night?'#2c4f4a':'#549a55');T.ob.push([x,y,5*s])}}
+  /* yleisö ja lippusiima */
+  for(let i=0;i<34;i++){const k=r()*T.N|0,p=T.P[k],a=T.A[k],o=(r()<.5?-1:1)*(HW+13),x=p[0]-Math.sin(a)*o,y=p[1]+Math.cos(a)*o;if(x<8||x>392||y<8||y>552||dist(x,y)<HW+8||T.ob.some(o=>hyp(o[0]-x,o[1]-y)<o[2]+6))continue;disc(g,INK,x,y,4.6);disc(g,['#e0452f','#ffc83a','#4a6fd0','#fff','#ef7fa0'][i%5],x,y,3.4);disc(g,'#f0b98f',x,y-.6,1.9)}
+  if(T.night){g.fillStyle='#0a1420';g.globalAlpha=.42;g.fillRect(0,0,400,560);g.globalAlpha=1;for(const[x,y]of[[30,30],[370,30],[30,530],[370,530],[200,220]]){const s=g.createRadialGradient(x,y,4,x,y,210);s.addColorStop(0,'#fff0b066');s.addColorStop(1,'#fff0b000');g.fillStyle=s;g.fillRect(0,0,400,560);disc(g,'#fff6d0',x,y,5)}}
+  g.restore();g.strokeStyle=INK;g.lineWidth=5;rr(g,0,0,400,560,10);g.stroke();if(!sk||Math.abs(sk.width-400*K.k*K.dpr)>2)skids();buttons()}
+/* ---------- auto ylhäältä ---------- */
+function top(g,c){
+  const m=MOD[c.m],r=rng(c.m*31+3);g.save();g.globalAlpha=.28;g.translate(c.x+2.5,c.y+4);g.rotate(c.a);box(g,INK,-13,-7.5,26,15,4);g.restore();g.save();g.translate(c.x,c.y);g.rotate(c.a);
+  if(c.bo>0){g.fillStyle='#ffb02e';g.beginPath();g.moveTo(-13,-4);g.lineTo(-20-R(8),0);g.lineTo(-13,4);g.fill()}
+  for(const[x,y]of[[-8,-7],[8,-7],[-8,7],[8,7]]){g.save();g.translate(x,y);if(x>0)g.rotate(c.w*.45);box(g,INK,-3.6,-1.9,7.2,3.8,1.2);g.restore()}
+  box(g,INK,-13.6,-7.4,27.2,14.8,4.4);box(g,m.c,-12.3,-6.1,24.6,12.2,3.4);box(g,m.c2,-1,3,7,3.1,.8);g.fillStyle='#8a5a30';for(let i=0;i<4;i++)g.fillRect(-11+r()*20,-6+r()*10,1.5+r()*2.5,1.2+r()*1.4);
+  box(g,'#22303c',3.2,-4.8,3.8,9.6,1.4);box(g,'#22303c',-8.6,-4.6,2.6,9.2,1);box(g,INK,-6,-5,9.4,10,2);box(g,m.c,-5.2,-4.2,7.8,8.4,1.6);g.fillStyle='#ffffff55';g.fillRect(-5,-4,7.4,1.6);
+  if(c.hu){g.fillStyle='#fff';g.beginPath();g.arc(-1.3,0,3.2,0,TAU);g.fill();g.fillStyle=INK;g.font='5px '+'"Black Ops One",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(c.hu===2?'2':'7',-1.3,.3)}
+  disc(g,'#fff3c0',12,-4,1.5,1.7);disc(g,'#fff3c0',12,4,1.5,1.7);if(T?.night){g.fillStyle='#fff3c02e';g.beginPath();g.moveTo(12,-4);g.lineTo(62,-20);g.lineTo(62,20);g.lineTo(12,4);g.fill()}g.restore()}
+function draw(){
+  const X=K.X;if(!bg||!T)return;const q=K.k*K.dpr,s=K.shake;X.setTransform(1,0,0,1,0,0);X.drawImage(bg,0,0);X.setTransform(q,0,0,q,(K.ox+R(-s,s)*.4)*q,(K.oy+R(-s,s)*.4)*q);X.drawImage(sk,0,0,400,560);
+  for(const c of cars.slice().sort((a,b)=>a.hu-b.hu))top(X,c);K.drawParts();
+  for(const c of cars)if(c.hu&&(cd>0||two)){X.fillStyle=c.hu===2?'#8fb4ff':YEL;X.strokeStyle=INK;X.lineWidth=2.4;const b=Math.sin(K.t*8)*1.5;X.beginPath();X.moveTo(c.x-6,c.y-22+b);X.lineTo(c.x+6,c.y-22+b);X.lineTo(c.x,c.y-14+b);X.closePath();X.stroke();X.fill()}
+  K.drawPops(0,400,14);
+  if(cd>0){X.textAlign='center';X.textBaseline='middle';if(cd<3){X.font=K.font(80);K.outline(String(Math.ceil(cd)),200,300,YEL,9)}if(!two)K.sign(T.n,T.s,200,170,1);else{X.font=K.font(28);K.outline(T.n,200,220,CREAM)}}
+  if(K.mode!=='play')return;X.setTransform(K.dpr,0,0,K.dpr,0,0);for(const b of btn){const on=hold[b.p][b.id],col=b.id==='b'?(b.p?'#4a6fd0':RED):CREAM;X.save();X.translate(b.x,b.y);if(b.f)X.rotate(Math.PI);disc(X,'#000',0,3,b.r+2);disc(X,col,0,on?3:0,b.r);X.fillStyle=b.id==='b'?CREAM:INK;if(b.id==='b'){X.font=K.font(16);X.textAlign='center';X.textBaseline='middle';X.fillText('Luisu',0,on?4:1)}else{const d=b.id==='l'?-1:1,y=on?3:0;X.beginPath();X.moveTo(d*17,y);X.lineTo(-d*9,y-16);X.lineTo(-d*9,y+16);X.fill()}X.restore()}
+  if(two){for(const c of cars)if(c.hu){X.save();X.translate(K.W/2,c.hu===2?(K.wide?22:K.oy*K.k-13):(K.wide?22:(K.oy+560)*K.k+14));if(c.hu===2&&!K.wide)X.rotate(Math.PI);if(K.wide)X.translate(c.hu===2?K.W*.36:-K.W*.36,0);X.font='700 14px Figtree,sans-serif';X.textAlign='center';X.textBaseline='middle';const s=c.pos+'. sija, kierros '+cl(c.lap+1,1,laps)+' / '+laps,w=X.measureText(s).width+20;box(X,c.hu===2?'#4a6fd0':RED,-w/2,-11,w,22,6);X.fillStyle=CREAM;X.fillText(s,0,1);X.restore()}}
+}
+/* ---------- nimiruutu: romu sivusta ---------- */
+function junk(g,x,y,s,a){
+  g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);const b=Math.sin(K.t*17)*.7;const wh=(x)=>{disc(g,INK,x,0,15);disc(g,'#4a4038',x,0,12);disc(g,'#cfc6b4',x,0,6.4);g.save();g.translate(x,0);g.rotate(K.t*14);g.fillStyle=INK;for(let i=0;i<5;i++){g.rotate(TAU/5);g.fillRect(2.4,-1,3,2)}g.restore()};
+  g.translate(0,b);figure(g,INK,[[ '#d8452f',PG(-62,-8,-64,-26,-56,-30,-34,-32,-20,-50,18,-51,34,-31,58,-26,62,-20,62,-6,50,-4,-48,-4)],['#a8301e',PG(-62,-8,-62,-15,62,-15,62,-6,50,-4,-48,-4),0]],5);
+  pol(g,'#cfeaf0',-28,-33,-17,-46,-3,-46,-3,-33);pol(g,'#cfeaf0',2,-33,2,-46,16,-46,27,-32);g.strokeStyle=INK;g.lineWidth=2.6;g.beginPath();g.moveTo(-22,-34);g.lineTo(-4,-46);g.moveTo(3,-46);g.lineTo(22,-34);g.stroke();
+  figure(g,INK,[['#3f7fb8',PG(-3,-31,28,-30,27,-7,-3,-7)]],3);g.fillStyle='#8a5a30';for(const[u,v,w,h]of[[-58,-16,9,5],[-40,-9,14,4],[40,-14,10,6],[4,-12,8,4],[-26,-28,6,3]])g.fillRect(u,v,w,h);
+  disc(g,INK,12,-19,10);disc(g,'#fff',12,-19,8);g.fillStyle=INK;g.font='13px "Black Ops One",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('7',12,-18);disc(g,INK,11,-41,8);disc(g,YEL,11,-41,6.2);box(g,'#22303c',11,-43,7,4,1.5);
+  box(g,INK,54,-24,10,8,2);disc(g,'#fff3b8',60,-20,3.4);box(g,INK,58,-9,9,5,2);box(g,'#c9c2b2',59,-8,7,3,1);box(g,INK,-72,-9,12,4,2);g.translate(0,-b);wh(-38);wh(38);g.restore()}
+function poster(){
+  const X=K.X,q=K.k*K.dpr,w=K.vw,h=K.vh,cx=w/2,gy=h*.64;X.setTransform(q,0,0,q,0,0);const s=X.createLinearGradient(0,0,0,gy);s.addColorStop(0,'#ffb84a');s.addColorStop(1,'#ffe6a8');X.fillStyle=s;X.fillRect(0,0,w,h);disc(X,'#fff3c8',cx+92,gy-176,58);
+  const r=rng(4);X.fillStyle='#c98f4a';for(let x=-30;x<w+40;x+=26){const t=50+r()*70;pol(X,'#d99c52',x-20,gy,x,gy-t-26,x+20,gy)}for(let x=-20;x<w+30;x+=34){const t=60+r()*46;for(let k=0;k<3;k++)pol(X,'#6d7f3c',x-(20-k*4),gy-t*k*.27,x,gy-t*(.5+k*.26),x+(20-k*4),gy-t*k*.27)}
+  X.fillStyle='#d8b483';X.beginPath();X.moveTo(0,gy-8);X.quadraticCurveTo(cx-40,gy-34,w,gy+22);X.lineTo(w,h);X.lineTo(0,h);X.fill();X.fillStyle='#c39a66';for(let i=0;i<60;i++){const y=gy+20+r()*(h-gy);X.globalAlpha=.6;disc(X,r()<.5?'#b98f5c':'#ecd0a2',r()*w,y,2+r()*5,1+r()*2)}X.globalAlpha=1;
+  X.strokeStyle='#9c7446';X.lineWidth=10;X.lineCap='round';for(const o of[0,26]){X.beginPath();X.moveTo(-20,h*.93+o);X.quadraticCurveTo(cx-120,gy+96+o,cx-36,gy+36+o*.5);X.stroke()}
+  for(let i=0;i<13;i++){const u=mod(K.t*.55+i/13,1),z=15+u*40;X.globalAlpha=(1-u)*.85;disc(X,i%2?'#f3dcb4':'#e4c390',cx-86-u*130+Math.sin(i*5)*12,gy+34-u*42+Math.cos(i*7)*16,z,z*.8)}X.globalAlpha=1;
+  X.globalAlpha=.3;disc(X,INK,cx+16,gy+48,116,13);X.globalAlpha=1;junk(X,cx+12,gy+18+Math.sin(K.t*3)*3,1.72,-.13+Math.sin(K.t*2.3)*.025);for(let i=0;i<9;i++){const u=mod(K.t*1.3+i*.13,1);disc(X,'#8a6236',cx-60-u*90-i*4,gy+20-Math.sin(u*Math.PI)*(38+i*6),4*(1-u)+1)}}
+/*TEST*/
+K.start();
+}
+</script>
+</body>
+</html>

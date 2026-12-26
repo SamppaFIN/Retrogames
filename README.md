@@ -12,6 +12,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Löylynlyömä | `loylynlyoma/` | uusi peli |
 | Revontuli | `revontuli/` | uusi peli |
 | Räsymatto | `rasymatto/` | WilliamTetris (idea) |
+| Jokkis | `jokkis/` | Uusi peli, romuralli ylhäältä kuvattuna |
 
 ## Rakenne
 
@@ -27,3 +28,5 @@ python3 -m http.server 8000
 ```
 
 Push `main`-haaraan julkaisee sivuston GitHub Pagesiin (`.github/workflows/pages.yml`).
+
+Uudemmat pelit jakavat rungon kansiossa `yhteiset/` (`kone.js`: ruudut, tallennus, ääni ja kosketusohjaus, `kone.css`: ulkoasupohja). Säännöt ja grafiikka ovat kunkin pelin omassa `index.html`-tiedostossa.
