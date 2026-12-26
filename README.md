@@ -22,6 +22,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Kauppala | `kauppala/` | SimCity (1989), pelin kulku ohjekirjan mukaan, nimet ja ulkoasu omia |
 | Autopatruuna | `autopatruuna/` | Detroit (1993), pelin kulku ohjekirjan mukaan, nimet ja ulkoasu omia |
 | Ratapohatta | `ratapohatta/` | Railroad Tycoon (1990), pelin kulku ohjeiden mukaan, nimet ja ulkoasu omia |
+| Hiidenkirnu | `hiidenkirnu/` | Dungeon Master (1987), pelin kulku oppaiden mukaan, nimet, kerrokset ja ulkoasu omia |
 
 ## Rakenne
 
