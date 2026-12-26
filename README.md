@@ -20,6 +20,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Suopallo | `suopallo/` | Uusi peli, suojalkapallo ylhäältä kuvattuna |
 | Punainen nappi | `punainennappi/` | Nuclear War (Amiga, 1989), pelin kulku ohjekirjan mukaan, nimet ja ulkoasu omia |
 | Kauppala | `kauppala/` | SimCity (1989), pelin kulku ohjekirjan mukaan, nimet ja ulkoasu omia |
+| Autopatruuna | `autopatruuna/` | Detroit (1993), pelin kulku ohjekirjan mukaan, nimet ja ulkoasu omia |
 
 ## Rakenne
 
