@@ -15,6 +15,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Jokkis | `jokkis/` | Uusi peli, romuralli ylhäältä kuvattuna |
 | Lumisota | `lumisota/` | Uusi peli, ylöspäin etenevä lumitaistelu |
 | Yökissa | `yokissa/` | Uusi peli, huoneiden tutkimista kelloa vastaan |
+| Hyttyskesä | `hyttyskesa/` | Uusi peli, sokkelotaistelu parvea vastaan |
 
 ## Rakenne
 
