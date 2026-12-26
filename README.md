@@ -26,6 +26,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Takapihan sota | `takapiha/` | Cannon Fodder (1993), pelin kulku ohjekirjan mukaan, nimet, kentät ja ulkoasu omia |
 | Hopeakuula | `hopeakuula/` | Pinball Dreams ja Pinball Fantasies (1992), pelin kulku ohjekirjojen mukaan, pöydät, nimet ja ulkoasu omia |
 | Nelostie | `nelostie/` | Lotus Turbo Challenge 2 (1991), pelin kulku kuvausten mukaan, tie, autot, nimet ja ulkoasu omia |
+| Jään alla | `jaanalla/` | Out of This World / Another World (1991), kerrontatapa alkuperäisen mukaan, tarina, maailma, hahmot ja ulkoasu omia |
 
 ## Rakenne
 
