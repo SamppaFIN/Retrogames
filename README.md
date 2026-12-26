@@ -17,6 +17,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Yökissa | `yokissa/` | Uusi peli, huoneiden tutkimista kelloa vastaan |
 | Hyttyskesä | `hyttyskesa/` | Uusi peli, sokkelotaistelu parvea vastaan |
 | Kurkiaura | `kurkiaura/` | Uusi peli, nopea lento panssarilaivojen yllä |
+| Suopallo | `suopallo/` | Uusi peli, suojalkapallo ylhäältä kuvattuna |
 
 ## Rakenne
 
