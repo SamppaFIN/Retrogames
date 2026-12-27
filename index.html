@@ -62,6 +62,7 @@ const GAMES=[
   {dir:'jaanalla',name:'Jään alla',pos:'50% 40%',bg:'#17456b',fg:'#f4ffff',text:'Koira juoksi valoon ja Ilona hyppäsi perään. Elokuvamainen seikkailu maailmassa, jossa taivas on vettä ja joku onkii.',best:['jaanalla-1',n=>n+'/14 kohtausta']},
   {dir:'paukkumaissi',name:'Paukkumaissi',pos:'50% 45%',bg:'#a81c28',fg:'#ffd23e',text:'Räjäytä popcornia sokkelossa: kahdeksan elokuvaa, 64 kuvaa ja kahdeksan pomoa. Taistelussa viisi rasiaa, kaksi pelaajaa samalla puhelimella.',best:['paukkumaissi-1',n=>n+' pistettä']},
   {dir:'laiturikarate',name:'Laiturikarate',pos:'50% 60%',bg:'#e0432b',fg:'#ffffff',text:'Kolme karatekaa samalla laiturilla ja viimeinen menee uimaan. Valkoisesta vyöstä mustaan, yksin tai kaksin samalla puhelimella.',best:['laiturikarate-1',n=>n+' pistettä']},
+  {dir:'kutitaperttia',name:'Kutita Perttiä',pos:'50% 60%',bg:'#e8447a',fg:'#ffffff',text:'Pertti on naamioitunut lampaaksi, ankaksi, koiraksi ja kissaksi. Kaikki muut näyttävät ihan samalta, mutta vain Pertti kutiaa.',best:['kutitaperttia-1',n=>n+' pistettä']},
 ];
 const best=([key,show])=>{try{const n=JSON.parse(localStorage.getItem(key))?.best;return n>0?'Ennätyksesi '+show(Math.round(n)):''}catch{return''}};
 document.getElementById('games').innerHTML=GAMES.map(g=>`<a href="${g.dir}/" style="--bg:${g.bg};--fg:${g.fg}"><img src="${g.dir}/kuva.jpg" style="object-position:50% ${g.pos||'40%'}" alt="Kuva pelistä ${g.name}"><div class="t"><h2>${g.name}</h2><p>${g.text}</p><div class="go"><b>Pelaa</b><span>${best(g.best)}</span></div></div></a>`).join('');
