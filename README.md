@@ -30,6 +30,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Paukkumaissi | `paukkumaissi/` | Dyna Blaster (Bomberman, 1990–91), pelin kulku alkuperäisen mukaan, hahmot, viholliset, nimet ja ulkoasu omia |
 | Laiturikarate | `laiturikarate/` | International Karate + (1987), pistelasku ja liikkeet alkuperäisen mukaan, ohjaus puhelimelle, hahmot, paikka ja ulkoasu omia |
 | Kutita Perttiä | `kutitaperttia/` | Oma idea: etsi yksi samannäköisten eläinten laumasta |
+| Saluunapokeri | `saluunapokeri/` | Uusi peli, Texas hold'em villissä lännessä; vastustajien äly on tiedostossa `aly.js` |
 
 ## Rakenne
 
