@@ -31,6 +31,7 @@ Pelaa: https://samppafin.github.io/Retrogames/
 | Laiturikarate | `laiturikarate/` | International Karate + (1987), pistelasku ja liikkeet alkuperäisen mukaan, ohjaus puhelimelle, hahmot, paikka ja ulkoasu omia |
 | Kutita Perttiä | `kutitaperttia/` | Oma idea: etsi yksi samannäköisten eläinten laumasta |
 | Saluunapokeri | `saluunapokeri/` | Uusi peli, Texas hold'em villissä lännessä; vastustajien äly on tiedostossa `aly.js` |
+| Kp9 | `kp9/` | Uusi peli, revontuliralli Jokkiksen, Wacky Wheelsin ja Mario Kartin hengessä; 3D WebGL 2:lla, ohjaus kallistamalla |
 
 ## Rakenne
 
